@@ -177,7 +177,8 @@
             <DataGrid.Columns>
                 <!--<DataGridTextColumn Header="StartTime" IsReadOnly="True" Width="65" Binding="{Binding StartTime, StringFormat='hh:mm:ss'}"  />-->
                 <!--  -->
-                <DataGridTemplateColumn CellStyle="{StaticResource ImageCell}" Width="15" >
+                <DataGridTemplateColumn CellStyle="{StaticResource ImageCell}" Width="15"
+                                        filter:DataGridColumnExtensions.DoNotGenerateFilterControl="True">
                     
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
