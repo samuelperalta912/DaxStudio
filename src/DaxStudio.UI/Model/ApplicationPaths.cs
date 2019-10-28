@@ -17,11 +17,14 @@ namespace DaxStudio.UI.Model
                            ? directory
                            : Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
 
-            BasePath = @"d:\DaxStudio";
+            BaseLocalPath = IsInPortableMode
+               ? directory
+               : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
-            LogPath = Path.Combine(BasePath, "Log");
+
+            LogPath = Path.Combine(BaseLocalPath, "Log");
             QueryHistoryPath = Path.Combine(BasePath, "QueryHistory");
-            AutoSavePath = Path.Combine(BasePath, "AutoSaveFiles");
+            AutoSavePath = Path.Combine(BaseLocalPath, "AutoSaveFiles");
         }
 
         public static string LogPath {get;}
@@ -30,7 +33,8 @@ namespace DaxStudio.UI.Model
         public static string AutoSavePath { get; }
         private static bool IsInPortableMode { get; }
         public static string BasePath { get; }
-
+        internal static string BaseLocalPath { get; }
+        public static string AvalonDockLayoutFile => Path.Combine(BaseLocalPath, "WindowLayouts", "Custom.xml");
 
     }
 }
