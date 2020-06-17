@@ -93,7 +93,7 @@ namespace DaxStudio.UI.Model
                                 if (reader != null)
                                 {
                                     int iFileCnt = 1;
-                                    var outputFilename = fileName;
+                                    
 
                                     runner.OutputMessage("Command Complete, writing output file");
 
@@ -101,64 +101,13 @@ namespace DaxStudio.UI.Model
 
                                     while (moreResults)
                                     {
-                                        int iMaxCol = reader.FieldCount - 1;
+                                        var outputFilename = fileName;
                                         int iRowCnt = 0;
-                                        if (iFileCnt > 1) outputFilename = AddFileCntSuffix(fileName, iFileCnt);
-
                                         using (var textWriter = new System.IO.StreamWriter(outputFilename, false, enc))
                                         {
-                                            using (var csvWriter = new CsvHelper.CsvWriter(textWriter, CultureInfo.InvariantCulture))
-                                            {
-                                                // CSV Writer config
-
-                                                csvWriter.Configuration.Delimiter = sep;
-
-                                                // Datetime as ISOFormat
-
-                                                csvWriter.Configuration.TypeConverterOptionsCache.AddOptions(
-                                                    typeof(DateTime),
-                                                    new CsvHelper.TypeConversion.TypeConverterOptions() { Formats = new string[] { isoDateFormat } });
-
-                                                // write out clean column names
-
-                                                foreach (var colName in reader.CleanColumnNames())
-                                                {
-                                                    csvWriter.WriteField(colName);
-                                                }
-
-                                                csvWriter.NextRecord();
-
-                                                while (reader.Read())
-                                                {
-                                                    iRowCnt++;
-
-                                                    for (int iCol = 0; iCol < reader.FieldCount; iCol++)
-                                                    {
-                                                        var fieldValue = reader[iCol];
-
-                                                        // quote all string fields
-                                                        if (reader.GetFieldType(iCol) == typeof(string))
-                                                            if (reader.IsDBNull(iCol))
-                                                                csvWriter.WriteField("", shouldQuoteStrings);
-                                                            else
-                                                                csvWriter.WriteField(fieldValue.ToString(), shouldQuoteStrings);
-                                                        else
-                                                            csvWriter.WriteField(fieldValue);
-                                                    }
-
-                                                    csvWriter.NextRecord();
-
-                                                    if (iRowCnt % 1000 == 0)
-                                                    {
-                                                        statusProgress.Update( $"Written {iRowCnt:n0} rows to the file output");
-                                                    }
-
-                                                }
-
-                                            }
-
+                                            if (iFileCnt > 1) outputFilename = AddFileCntSuffix(fileName, iFileCnt);
+                                            iRowCnt = reader.WriteToStream( textWriter, sep, shouldQuoteStrings, isoDateFormat,  statusProgress);
                                         }
-
                                         runner.OutputMessage(
                                                 string.Format("Query {2} Completed ({0:N0} row{1} returned)"
                                                             , iRowCnt
@@ -210,6 +159,8 @@ namespace DaxStudio.UI.Model
             // else dialog was cancelled so return an empty task.
             await Task.Run(() => { });
         }
+
+       
 
         private string AddFileCntSuffix(string fileName, int iFileCnt)
         {
