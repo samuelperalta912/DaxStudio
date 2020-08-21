@@ -38,7 +38,7 @@ namespace DaxStudio.UI.ResultsTargets
         public int DisplayOrder => 100;
         public string Message => "Query will be sent to Excel for execution";
         public OutputTarget Icon => OutputTarget.Linked;
-
+        public string Tooltip => "Sends the Query text to Excel for execution";
         public bool IsEnabled => !_isPowerBIOrSSDTConnection;
 
         public string DisabledReason => "Linked Excel output is not supported against Power BI Desktop or SSDT based connections";
