@@ -1,5 +1,5 @@
 ﻿using Caliburn.Micro;
-using DaxStudio.Interfaces;
+using DaxStudio.UI.Events;
 using DaxStudio.UI.Extensions;
 using DaxStudio.UI.Interfaces;
 using DaxStudio.UI.ViewModels;
@@ -9,6 +9,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Windows;
+using DaxStudio.Common.Interfaces;
 
 namespace DaxStudio.UI.Utils {
     [Export]
@@ -19,11 +20,13 @@ namespace DaxStudio.UI.Utils {
         bool finalResult;
         Action<bool, IEnumerable<IScreen>> callback;
         private IWindowManager _windowManager;
+        private IEventAggregator _eventAggregator;
 
         [ImportingConstructor]
-        public ApplicationCloseAllStrategy(IWindowManager windowManager )
+        public ApplicationCloseAllStrategy(IWindowManager windowManager, IEventAggregator eventAggregator )
         {
             _windowManager = windowManager;
+            _eventAggregator = eventAggregator;
         }
 
         public void Execute(IEnumerable<IScreen> toClose, Action<bool, IEnumerable<IScreen>> callback)
@@ -58,13 +61,19 @@ namespace DaxStudio.UI.Utils {
                     
                 }
                 else
-                { Evaluate(finalResult); }
+                {
+                    _eventAggregator.PublishOnUIThread(new StopAutoSaveTimerEvent());
+                    Evaluate(finalResult); 
+                }
             }
             else
             {
-                callback(true, new List<IScreen>());
+                //    callback(true, new List<IScreen>());
+                _eventAggregator.PublishOnUIThread(new StopAutoSaveTimerEvent());
+                Evaluate(finalResult);
+
             }
-            
+
 
         }
 

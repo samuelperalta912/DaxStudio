@@ -1,13 +1,8 @@
 ﻿using Caliburn.Micro;
-using DaxStudio.Interfaces;
 using DaxStudio.UI.Enums;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using DaxStudio.Common.Interfaces;
 
 namespace DaxStudio.UI.ViewModels
 {
@@ -47,6 +42,11 @@ namespace DaxStudio.UI.ViewModels
 
         public void ToggleShouldSave(ISaveable item)
         {
+            // it's possible to click on the edge of the listview
+            // and generate this event with a null item
+            // in this case we ignore the click and return immediately
+            if (item == null) return;
+
             item.ShouldSave = !item.ShouldSave;
         }
 

@@ -1,8 +1,8 @@
 ﻿{
-  "Version": "2.7.4.102",
-  "DownloadUrl": "http://daxstudio.org",
+  "Version": "2.17.2.677",
+  "DownloadUrl": "https://daxstudio.org",
   "PreRelease": {
-    "Version": "2.7.4.102",
-    "DownloadUrl": "http://github.com/daxstudio/daxstudio/releases"
+    "Version": "2.17.2.677",
+    "DownloadUrl": "https://github.com/daxstudio/daxstudio/releases"
   }
 }

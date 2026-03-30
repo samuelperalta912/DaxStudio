@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using System.Windows.Data;
+using DaxStudio.Common.Enums;
 using Microsoft.AnalysisServices;
 using DaxStudio.QueryTrace;
 using DaxStudio.UI.Model;
@@ -18,6 +19,8 @@ namespace DaxStudio.UI.Converters {
                         return "Internal";
                     case DaxStudioTraceEventSubclass.VertiPaqScan:
                         return "Scan";
+                    case DaxStudioTraceEventSubclass.BatchVertiPaqScan:
+                        return "Batch";
                     default:
                         return csc.ToString();
                 }
@@ -29,10 +32,12 @@ namespace DaxStudio.UI.Converters {
                         return "Internal";
                     case DaxStudioTraceEventSubclass.VertiPaqScan:
                         return "Scan";
+                    case DaxStudioTraceEventSubclass.BatchVertiPaqScan:
+                        return "Batch";
                     case DaxStudioTraceEventSubclass.NotAvailable:
                         switch (csc.Class) {
                             case DaxStudioTraceEventClass.DirectQueryEnd:
-                                return "SQL";
+                                return csc.QueryLanguage.ToString();
                             default:
                                 return csc.Class.ToString();
                         }
